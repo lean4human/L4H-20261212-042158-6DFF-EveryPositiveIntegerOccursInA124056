@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1=1$. For every positive index $n$, define",
+      "id": "initial-value",
+      "lean_fragment": "∀ a : ℕ → ℕ,\n    a 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive index $n$, define\n\n$$a_{n+1}=\\#\\{i:1\\le i\\le n,\\ a_i\\mid a_n\\}.$$",
+      "id": "recurrence",
+      "lean_fragment": "(∀ n : ℕ, 0 < n →\n      a (n + 1) = ((Finset.Icc 1 n).filter (fun i => a i ∣ a n)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count ranges over positions and includes $i=n$. Equal values at different positions contribute separately.",
+      "id": "positional-count",
+      "lean_fragment": "((Finset.Icc 1 n).filter (fun i => a i ∣ a n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial term and the self-divisibility contribution make all terms positive.",
+      "id": "positive-values",
+      "lean_fragment": "a 1 = 1 →\n    (∀ n : ℕ, 0 < n →\n      a (n + 1) = ((Finset.Icc 1 n).filter (fun i => a i ∣ a n)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every positive integer $k$ occur as $a_n$ for some positive index $n$?",
+      "id": "occurrence",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∃ n : ℕ, 0 < n ∧ a n = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81c144cd2486d7f935501fb699368dd3ce29ef10",
+  "reading": {
+    "en": {
+      "contribution": "The target records the affirmative occurrence statement for any sequence with the original initial term and recurrence. It preserves the positive index bounds and counts repeated values at their individual positions.",
+      "credit": "Alessandro Della Corte asked the first numbered question in Factor-counting sequence. Matteo Sommacal explicitly restated it for positive integers and credited Leroy Quet with the OEIS sequence. Trureturing supplied the subsequent formal proof.",
+      "motivation": "The divisibility rule counts occurrences across the preceding positions, so it is natural to ask which positive integers the initialized sequence reaches.",
+      "statement": "Let $a_1=1$. For every positive index $n$, define\n\n$$a_{n+1}=\\#\\{i:1\\le i\\le n,\\ a_i\\mid a_n\\}.$$\n\nDoes every positive integer $k$ occur as $a_n$ for some positive index $n$?\n\n> Is it true that every natural number appears in $\\mathcal{F}$?\n\n[Alessandro Della Corte](https://mathoverflow.net/users/167834/alessandro-della-corte) · [MathOverflow question 376929, revision 7, question one](https://mathoverflow.net/revisions/376929/7) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\n> Does every positive integer occur in this sequence? Equivalently (see below), does $3$ occur infinitely often?\n\n[Matteo Sommacal](https://mathoverflow.net/users/600464/matteo-sommacal) · [MathOverflow question 515669, revision 1, Question paragraph](https://mathoverflow.net/revisions/515669/1) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)",
+      "title": "Does every positive integer occur in OEIS A124056?"
+    },
+    "zh": {
+      "contribution": "冻结命题对满足原初值和递推的任一数列要求正整数取遍，保留正下标的范围，并分别计入相同数值的各次出现。",
+      "credit": "Alessandro Della Corte 在《Factor-counting sequence》第一问提出取遍问题。Matteo Sommacal 将其明确表述为正整数取遍，并将该数列归功于 Leroy Quet。Trureturing 给出了后续的形式化证明。",
+      "motivation": "这条整除计数规则按位置累计出现次数，由此提出一个自然的问题，即给定初项后数列能否取到每个正整数。",
+      "statement": "令 $a_1=1$。对每个正下标 $n$，定义\n\n$$a_{n+1}=\\#\\{i:1\\le i\\le n,\\ a_i\\mid a_n\\}.$$\n\n对每个正整数 $k$，是否存在正下标 $n$ 使得 $a_n=k$？\n\n> Is it true that every natural number appears in $\\mathcal{F}$?\n\n[Alessandro Della Corte](https://mathoverflow.net/users/167834/alessandro-della-corte) · [MathOverflow 第 376929 题，第 7 版，第一问](https://mathoverflow.net/revisions/376929/7) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\n> Does every positive integer occur in this sequence? Equivalently (see below), does $3$ occur infinitely often?\n\n[Matteo Sommacal](https://mathoverflow.net/users/600464/matteo-sommacal) · [MathOverflow 第 515669 题，第 1 版，提问段](https://mathoverflow.net/revisions/515669/1) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)",
+      "title": "每个正整数都在 OEIS A124056 中出现吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042158-6DFF-EveryPositiveIntegerOccursInA124056",
+  "review_scope": {
+    "boundary_cases": "The initial position has value one. When the current position is one the interval contains that single position and yields the second value one. At any positive step the current position contributes by self-divisibility.",
+    "correspondence": {
+      "conclusion": "For every positive integer there is a positive index whose sequence term equals that integer.",
+      "correspondence": "The same initialization and closed interval recurrence determine each positive-index value from earlier values. The fixed source sequence is an instance and every satisfying sequence agrees with it on those indices.",
+      "definitions": "The first term is one. At every positive step the next value is the cardinality of the closed interval of positions filtered by whether each positioned term divides the current value.",
+      "hypotheses": "The sequence maps natural indices to natural values and satisfies the stated initial value and recurrence at every positive index. Only positive indices enter the recurrence.",
+      "reviewer": "site-review-4SG1KY9v96RApAC23nG7HWeE4jwi6RFkuWlVUbRRIV8",
+      "scope": "The source is the positive-integer occurrence question. Sommacal's equivalent formulations describe that question. Della Corte's later numbered questions and Sommacal's zero-initialized variant have separate source coordinates.",
+      "source_statement": "The first numbered question in Della Corte's revision seven asks whether the sequence reaches every natural number. Sommacal's revision one explicitly asks for every positive integer for the identical initialized recurrence."
+    },
+    "dependencies": "The frozen target imports Mathlib for the natural numbers and finite-set operations. The fixed Trureturing recurrence specification supplies an instance and its unconditional occurrence theorem supplies the proof witnesses.",
+    "domains": "Natural-valued sequence terms use positive source indices. The Lean carrier also has an index at zero, which the recurrence and occurrence witnesses never use.",
+    "nonvacuity": "The fixed source specification gives a concrete natural-valued sequence meeting both hypotheses. Each step computes a unique next value from the existing finite prefix.",
+    "preparer": "site-publication-81c144cd2486d7f935501fb699368dd3ce29ef10",
+    "reviewer": "site-review-4SG1KY9v96RApAC23nG7HWeE4jwi6RFkuWlVUbRRIV8",
+    "source_sha256": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180",
+    "target_digest": "466381050b516ed49837228816a69a11045721bcb4c89d6bcf79fc0e41778879"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alessandro Della Corte"
+    ],
+    "locator": "MathOverflow question 376929, revision 7, first numbered question.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet is credited for the OEIS sequence as recorded by Matteo Sommacal, who explicitly asks about all positive integers in question 515669. Trureturing gives a Lean proof of the affirmative answer for the original recurrence.",
+    "revision": "81c144cd2486d7f935501fb699368dd3ce29ef10",
+    "sha256": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180"
+  },
+  "source_digest": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180",
+  "sources": {
+    "README.md": {
+      "sha256": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ,\n    a 1 = 1 →\n    (∀ n : ℕ, 0 < n →\n      a (n + 1) = ((Finset.Icc 1 n).filter (fun i => a i ∣ a n)).card) →\n    ∀ k : ℕ, 0 < k → ∃ n : ℕ, 0 < n ∧ a n = k\n",
+    "state": "preparing",
+    "target_digest": "466381050b516ed49837228816a69a11045721bcb4c89d6bcf79fc0e41778879"
+  },
+  "target_id": "proposition"
+}

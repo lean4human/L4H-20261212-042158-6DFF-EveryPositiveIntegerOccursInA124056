@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient natural-number function can have any value at zero, since the first prescribed and first usable index is one.",
+      "clause": "initial-value",
+      "conclusion": "Every sequence covered by the target has value one at its first positive position, exactly as in the two source definitions.",
+      "definitions": "The first value is fixed at one as stated in both source posts. The notation for function application in Lean denotes the indexed sequence value.",
+      "dependencies": "Natural-number function application and equality suffice for this clause. The upstream specification provides the initialized instance.",
+      "hypotheses": "The initial equation is imposed on each sequence before the recurrence and occurrence claim are considered.",
+      "nonvacuity": "The fixed source specification supplies a concrete sequence whose term at positive index one is one.",
+      "quantifiers": "The sequence variable ranges over functions from natural numbers to natural numbers and the initial equation concerns the single positive index one.",
+      "scope_and_credit": "Della Corte and Sommacal both state the initial value. Sommacal's historical note credits Leroy Quet for the OEIS sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At current index one there is a single eligible position. For every later step the upper endpoint remains the current index and is included.",
+      "clause": "recurrence",
+      "conclusion": "The left side is the term at the next index. The right side is the number of positions whose term divides the immediately preceding value.",
+      "definitions": "The predicate filters indices by whether the value at that index divides the value at the current index. Cardinality gives the next term.",
+      "dependencies": "Mathlib supplies the closed finite interval, filtering, natural-number divisibility and finite cardinality used here.",
+      "hypotheses": "The recurrence is required for each positive index, in addition to the specified initial value of the same sequence.",
+      "nonvacuity": "The rule computes a natural cardinality from a finite prefix. The fixed upstream source specification has this exact recurrence.",
+      "quantifiers": "The rule applies at every positive current index. The counted positions belong to the full closed interval from one through that index.",
+      "scope_and_credit": "Sommacal writes the closed-interval recurrence explicitly. Della Corte gives the same rule in words by counting entries that are factors of the last.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the current index contributes one position. The next step counts the two positions carrying one separately.",
+      "clause": "positional-count",
+      "conclusion": "The count includes the current term's position and preserves the multiplicity supplied by all qualifying positions.",
+      "definitions": "The finite set is a set of indices. Positions with equal values remain distinct indices and contribute separately when they satisfy the divisibility predicate.",
+      "dependencies": "The inclusive interval and the self-divisibility property for natural numbers give the current position. Finite cardinality counts the distinct indices.",
+      "hypotheses": "The current index is positive and belongs to its own prefix interval. Every natural number divides itself.",
+      "nonvacuity": "The current index passes the filter at every positive step, so the count is at least one throughout the recurrence.",
+      "quantifiers": "The filtered variable ranges over individual positions in the prefix, each included exactly once when its own value divides the current term.",
+      "scope_and_credit": "Della Corte counts entries already present. Sommacal expressly includes the current term and gives the same prefix with repeated values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one has the assigned value one. Zero is outside the source index interval and cannot be a qualifying occurrence witness.",
+      "clause": "positive-values",
+      "conclusion": "Every term at a positive source index is positive. This accounts for the positive-integer scope stated explicitly in Sommacal's version.",
+      "definitions": "A positive source index is either one or the successor of a positive current index. The latter term is the size of a filter containing the current position.",
+      "dependencies": "The argument uses the initial equation, the closed interval and reflexivity of natural-number divisibility.",
+      "hypotheses": "The initial term is one and the recurrence includes the current position. These two hypotheses yield positivity on the source domain.",
+      "nonvacuity": "The upstream sequence meets both hypotheses, and the self position ensures that every recursive count on the source domain is nonempty.",
+      "quantifiers": "Positivity follows for every positive source index from the initial value at index one and the successor formula at each positive current index.",
+      "scope_and_credit": "The frozen assumption about all terms being positive follows from the shared original recurrence. Sommacal states the question for positive values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one has index one as a witness. The value zero and an index at zero are both excluded by the quantified domain.",
+      "clause": "occurrence",
+      "conclusion": "The equation says the witnessed term equals the prescribed value, which expresses occurrence at least once.",
+      "definitions": "The witness denotes a term of the same sequence that was assumed to satisfy the original initial value and recurrence.",
+      "dependencies": "The fixed unconditional occurrence declaration for the source sequence supplies the witnesses, and agreement on positive indices transports them to the arbitrary sequence in the target.",
+      "hypotheses": "The only sequence premises are the initial value and the one-based recurrence. The value variable is required to be positive.",
+      "nonvacuity": "The fixed source specification provides a sequence satisfying the premises. The initial value and recursive equalities determine its positive-index terms.",
+      "quantifiers": "The target first quantifies over each positive natural value and then allows a positive witness index chosen for that value.",
+      "scope_and_credit": "This is Della Corte's first numbered question in Sommacal's explicit positive-integer reading. Trureturing supplies a later affirmative proof, as recorded in the third reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a7f6da66eba20196696309753769dc995e560a177f142b171687759400ac7f1",
+  "repository": "lean4human/L4H-20261212-042158-6DFF-EveryPositiveIntegerOccursInA124056",
+  "reviewer_operation": "site-review-4SG1KY9v96RApAC23nG7HWeE4jwi6RFkuWlVUbRRIV8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Della Corte's first numbered question and Sommacal's explicit positive-integer restatement refer to the same one-based sequence. The frozen statement and target jointly preserve the initial value, every positive recurrence step, the inclusive bounds, the direction of divisibility, positional multiplicities, and the universal positive-value and existential positive-index quantifiers. The reference to infinitely many threes occurs as an equivalent formulation in Sommacal's quotation. The source coordinate is the occurrence question, and the separate growth, density and zero-initialized questions are accounted for in the evidence. The fixed Trureturing result gives the affirmative direction for the complete registered occurrence question.",
+  "source_digest": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180",
+  "target_id": "proposition"
+}
