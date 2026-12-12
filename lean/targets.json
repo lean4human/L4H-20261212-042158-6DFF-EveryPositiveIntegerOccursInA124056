@@ -24,6 +24,30 @@
           "value": "此题考察固定初值后，依赖先前整除项出现次数的局部递推能否取遍正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial position has value one. When the current position is one the interval contains that single position and yields the second value one. At any positive step the current position contributes by self-divisibility.",
+        "correspondence": {
+          "conclusion": "For every positive integer there is a positive index whose sequence term equals that integer.",
+          "correspondence": "The same initialization and closed interval recurrence determine each positive-index value from earlier values. The fixed source sequence is an instance and every satisfying sequence agrees with it on those indices.",
+          "definitions": "The first term is one. At every positive step the next value is the cardinality of the closed interval of positions filtered by whether each positioned term divides the current value.",
+          "hypotheses": "The sequence maps natural indices to natural values and satisfies the stated initial value and recurrence at every positive index. Only positive indices enter the recurrence.",
+          "reviewer": "site-review-4SG1KY9v96RApAC23nG7HWeE4jwi6RFkuWlVUbRRIV8",
+          "scope": "The source is the positive-integer occurrence question. Sommacal's equivalent formulations describe that question. Della Corte's later numbered questions and Sommacal's zero-initialized variant have separate source coordinates.",
+          "source_statement": "The first numbered question in Della Corte's revision seven asks whether the sequence reaches every natural number. Sommacal's revision one explicitly asks for every positive integer for the identical initialized recurrence."
+        },
+        "dependencies": "The frozen target imports Mathlib for the natural numbers and finite-set operations. The fixed Trureturing recurrence specification supplies an instance and its unconditional occurrence theorem supplies the proof witnesses.",
+        "domains": "Natural-valued sequence terms use positive source indices. The Lean carrier also has an index at zero, which the recurrence and occurrence witnesses never use.",
+        "evidence": {
+          "audit_sha256": "d4c1b6d5b4a0b1c18275ab13018eb8428f5557a62df909c596ba2099a6d1c9ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a7f6da66eba20196696309753769dc995e560a177f142b171687759400ac7f1"
+        },
+        "nonvacuity": "The fixed source specification gives a concrete natural-valued sequence meeting both hypotheses. Each step computes a unique next value from the existing finite prefix.",
+        "preparer": "site-publication-81c144cd2486d7f935501fb699368dd3ce29ef10",
+        "reviewer": "site-review-4SG1KY9v96RApAC23nG7HWeE4jwi6RFkuWlVUbRRIV8",
+        "source_sha256": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180",
+        "target_digest": "466381050b516ed49837228816a69a11045721bcb4c89d6bcf79fc0e41778879"
+      },
       "source": {
         "authors": [
           "Alessandro Della Corte"
@@ -34,7 +58,7 @@
         "revision": "81c144cd2486d7f935501fb699368dd3ce29ef10",
         "sha256": "51c44305155500115d93270cbe66ffad69db6ff5adc16cbe0c0827cd17171180"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "466381050b516ed49837228816a69a11045721bcb4c89d6bcf79fc0e41778879"
     }
   }
